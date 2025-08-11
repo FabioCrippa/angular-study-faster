@@ -1,0 +1,110 @@
+/* Container das notificações */
+.notifications-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  max-width: 400px;
+  pointer-events: none;
+}
+
+/* Notificação individual */
+.notification {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+  animation: slideIn 0.3s ease-out;
+  border-left: 4px solid;
+}
+
+/* Animação de entrada */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Conteúdo da notificação */
+.notification-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.notification-icon {
+  font-size: 1.2em;
+}
+
+.notification-message {
+  font-weight: 500;
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
+/* Botão de fechar */
+.notification-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.7;
+  font-size: 1.1em;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.notification-close:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Tipos de notificação */
+.notification-success {
+  background: rgba(72, 187, 120, 0.95);
+  color: white;
+  border-left-color: #38a169;
+}
+
+.notification-error {
+  background: rgba(229, 62, 62, 0.95);
+  color: white;
+  border-left-color: #e53e3e;
+}
+
+.notification-warning {
+  background: rgba(237, 137, 54, 0.95);
+  color: white;
+  border-left-color: #dd6b20;
+}
+
+.notification-info {
+  background: rgba(66, 153, 225, 0.95);
+  color: white;
+  border-left-color: #3182ce;
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+  .notifications-container {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    max-width: none;
+  }
+  
+  .notification {
+    padding: 12px;
+  }
+}

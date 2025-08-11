@@ -1,0 +1,61 @@
+<div class="api-test-container">
+    <header class="test-header">
+        <h2>🧪 Teste de API - HTTP Client</h2>
+        <p>Testando comunicação com JSONPlaceholder API</p>
+    </header>
+
+    <div class="controls">
+        <button (click)="reloadData()" [disabled]="loading" class="btn btn-primary">
+            {{ loading ? '⏳Carregando...' : '🔄Recarregar' }}
+        </button>
+
+        <button (click)="testSpecificUser(1)" class="btn btn-secondary">
+            🔍 Testar Usuário #1
+        </button>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Buscando dados da API...</p>
+    </div>
+
+    <div *ngIf="error && !loading" class="error-state">
+        <h3>Erro</h3>
+        <p>{{ error }}</p>
+        <button (click)="reloadData()" class="btn btn-warning">
+            Tentar Novamente
+        </button>
+    </div>
+
+    <div *ngIf="users.length > 0 && !loading && !error" class="users-grid">
+        <h3>Usuários Carregados da API ({{ users.length }})</h3>
+
+        <div class="user-list">
+            <div *ngFor="let user of users" class="user-card">
+                <div class="user-header">
+                    <h4>{{ user.name }}</h4>
+                    <span class="user-id">ID: {{ user.id }}</span>
+                </div>
+
+                <div class="user-info">
+                    <p><strong>Email:</strong> {{ user.email }}</p>
+                    <p><strong>Telefone:</strong> {{ user.phone }}</p>
+                    <p><strong>Website:</strong> {{ user.website }}</p>
+                </div>
+
+                <div class="user-actions">
+                    <button (click)="testSpecificUser(user.id)"
+                    class="btn btn-sm btn-info">
+                    Detalhes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="users.length === 0 && !loading && !error" class="empty-state">
+        <h3>📭 Nenhum usuário encontrado</h3>
+        <p>Clique em "Recarregar" para buscar dados</p>
+    </div>
+</div>

@@ -1,0 +1,223 @@
+.user-card {
+  border: 2px solid #ddd;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 450px;
+  margin: 20px auto;
+  background: white;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.user-card.online {
+  border-color: #4CAF50;
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+}
+
+.user-card.offline {
+  border-color: #f44336;
+  box-shadow: 0 6px 20px rgba(244, 67, 54, 0.3);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.avatar-container {
+  position: relative;
+  margin-right: 16px;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ddd;
+}
+
+.status-indicator {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid white;
+}
+
+.user-info h2 {
+  margin: 0 0 8px 0;
+  color: #333;
+  font-size: 1.4em;
+}
+
+.cargo {
+  color: #666;
+  font-weight: 600;
+  margin: 4px 0;
+}
+
+.email, .idade {
+  color: #888;
+  margin: 4px 0;
+  font-size: 0.9em;
+}
+
+.status-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 12px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.status-text {
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  font-size: 0.9em;
+}
+
+.btn-primary {
+  background: #007bff;
+  color: white;
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.skills-section h3 {
+  margin: 0 0 12px 0;
+  color: #333;
+}
+
+.skills-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.skills-header h3 {
+  margin: 0;
+  color: #333;
+}
+
+.skills-header small {
+  color: #666;
+  font-weight: 600;
+  background: #f0f0f0;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tag {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+}
+
+.skill-tag:hover {
+  background: #bbdefb;
+  transform: scale(1.05);
+}
+
+.add-skill {
+  background: #e8f5e8;
+  color: #4caf50;
+  border: 2px dashed #4caf50;
+}
+
+.remove-icon {
+  font-weight: bold;
+  margin-left: 4px;
+}
+
+.welcome-message {
+  background: linear-gradient(135deg, #4caf50, #8bc34a);
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+.offline-message {
+  background: linear-gradient(135deg, #f44336, #ff7043);
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .user-card {
+    margin: 10px;
+    padding: 16px;
+  }
+  
+  .header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .avatar-container {
+    margin-right: 0;
+    margin-bottom: 12px;
+  }
+  
+  .status-section {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .actions {
+    justify-content: center;
+  }
+}

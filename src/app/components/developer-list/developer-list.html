@@ -1,0 +1,71 @@
+<div class="developer-list-container">
+    <header class="list-header">
+        <h2>Lista de Desenvolvedores</h2>
+        <p>Gerenciar equipe de desenvolvimento</p>
+    </header>
+
+    <div class="stats-bar">
+        <div class="stat-item">
+            <span class="number">{{ developers.length}}</span>
+            <span class="label">Total</span>
+        </div>
+        <div class="stat-item">
+            <span class="number">{{ getOnlineCount() }}</span>
+            <span class="label">Online</span>
+        </div>
+        <div class="stat-item">
+            <span class="number">{{ getFavoritesCount() }}</span>
+            <span class="label">Favoritos</span>
+        </div>
+    </div>
+
+    <div class="developers-grid">
+        <div *ngFor="let dev of developers" class="developer-card"
+            [ngClass]="{'online': dev.online, 'offline': !dev.online, 'favorite': dev.favorito}">
+
+            <div class="card-header">
+                <div class="avatar-section">
+                    <img [src]="dev.foto" alt="Foto do desenvolvedor" class="avatar">
+                    <span class="status-dot" [style.background-color]="dev.online ? '#4CAF50' : '#f44336'">
+                    </span>
+                </div>
+
+                <div class="favorite-icon" (click)="toggleFavorito(dev.id)"
+                    [title]="dev.favorito ? 'Remover dos favoritos' : 'Adicionar aos favoritos'">
+                    {{ dev.favorito ? '⭐' : '☆' }}
+                </div>
+            </div>
+
+            <div class="card-body">
+                <h3>{{ dev.nome}}</h3>
+                <p class="cargo">{{ dev.cargo}}</p>
+                <p class="experiencia">{{ dev.experiencia }} • {{ dev.projetos }}</p>
+
+                <div class="skills-preview">
+                    <span *ngFor="let skill of dev.skills.slice(0, 3)" class="skill-tag">
+                        {{ skill }}
+                    </span>
+                    <span *ngIf="dev.skills.length > 3" class="more-skills">
+                        +{{ dev.skills.length - 3 }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="card-actions">
+                <button (click)="toggleOnLine(dev.id)" class="btn btn-sm"
+                    [ngClass]="{'btn-success': !dev.online, 'btn-warning': dev.online}">
+                    {{ dev.online ? 'Offline' : 'Online' }}
+                </button>
+
+                <button (click)="deleteDeveloper(dev.id)" class="btn btn-sm btn-danger">
+                    Remover
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="developers.length === 0" class="empty-state">
+        <h3>📋 Nenhum desenvolvedor encontrado</h3>
+        <p>A lista está vazia no momento.</p>
+    </div>
+</div>

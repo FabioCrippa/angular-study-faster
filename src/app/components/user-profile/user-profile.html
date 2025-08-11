@@ -1,0 +1,76 @@
+<div class="user-card" *ngIf="usuario" [ngClass]="{'online': usuario.online, 'offline': !usuario.online}">
+  <!-- Header com foto e status -->
+  <div class="header">
+    <div class="avatar-container">
+      <img [src]="usuario.foto" 
+           alt="Foto de perfil do usuário" 
+           class="avatar">
+      
+      <span class="status-indicator" 
+            [style.background-color]="corStatus"
+            [title]="usuario.online ? 'Online' : 'Offline'">
+      </span>
+    </div>
+    
+    <div class="user-info">
+      <h2>{{ usuario.nome }}</h2>
+      <p class="cargo">{{ usuario.cargo }}</p>
+      <p class="email">{{ usuario.email }}</p>
+      <p class="idade">{{ usuario.idade }} anos</p>
+    </div>
+  </div>
+
+  <!-- Status e Ações -->
+  <div class="status-section">
+    <div class="status-display">
+      <span class="status-text" [style.color]="corStatus">
+        {{ experienciaIcon }} {{ statusTexto }}
+      </span>
+    </div>
+    
+    <div class="actions">
+      <button (click)="toggleStatus()" 
+              class="btn btn-primary">
+        {{ usuario.online ? 'Ficar Offline' : 'Ficar Online' }}
+      </button>
+      
+      <button (click)="cumprimentar()" 
+              class="btn btn-secondary">
+        Cumprimentar
+      </button>
+    </div>
+  </div>
+
+  <!-- Skills Section -->
+  <div class="skills-section">
+    
+    <div class="skills-header">
+      <h3>Habilidades Técnicas ({{ totalSkills }})</h3>
+      <small>{{ experienciaIcon }} {{ nivelExperiencia }}</small>
+    </div>
+
+    <div class="skills-container">
+      <span *ngFor="let skill of usuario.skills" 
+            class="skill-tag"
+            [title]="'Clique para remover ' + skill"
+            (click)="removerSkill(skill)">
+        {{ skill }}
+        <span class="remove-icon">×</span>
+      </span>
+      
+      <button (click)="adicionarSkill()" 
+              class="skill-tag add-skill">
+        + Adicionar
+      </button>
+    </div>
+  </div>
+
+  <!-- Mensagens Condicionais -->
+  <div *ngIf="usuario.online" class="welcome-message">
+    🎉 {{ usuario.nome }} está disponível para colaboração!
+  </div>
+  
+  <div *ngIf="!usuario.online" class="offline-message">
+    ⏰ {{ usuario.nome }} retornará em breve.
+  </div>
+</div>

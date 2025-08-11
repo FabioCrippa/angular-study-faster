@@ -1,0 +1,73 @@
+<div class="login-container">
+    <div class="login-card">
+        <header class="login-header">
+            <h2>Login do Sistema</h2>
+            <p>Entre com suas credenciais</p>
+        </header>
+
+        <form (ngSubmit)="onSubmit()" class="login-form">
+
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input 
+                    type="email" 
+                    name="email" 
+                    id="email" 
+                    [(ngModel)]="email"
+                    class="form-control"
+                    required placeholder="Digite seu email"
+                    [disabled]="loading">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Senha:</label>
+                <input 
+                    type="password" 
+                    name="password" 
+                    id="password" 
+                    [(ngModel)]="password"
+                    class="form-control"
+                    required placeholder="Digite sua senha"
+                    [disabled]="loading">
+            </div>
+
+            <button 
+                type="submit"
+                class="btn btn-primary btn-full"
+                [disabled]="loading || !email || !password">
+                {{ loading ? 'Entrando...': 'Entrar' }}
+            </button>
+        </form>
+
+        <!-- Mensagem de Erro -->
+        @if (error) {
+          <div class="error-message">
+            ❌ {{ error }}
+          </div>
+        }
+
+        <div class="test-data">
+            <h4>Dados para Teste:</h4>
+            <div class="test-buttons">
+                <button
+                    (click)="fillTestData('admin')"
+                    class="btn btn-outline btn-sm"
+                    [disabled]="loading">
+                    Admin
+                </button>
+                <button
+                    (click)="fillTestData('user')"
+                    class="btn btn-outline btn-sm"
+                    [disabled]="loading">
+                    Usuário
+                </button>
+            </div>
+            <div class="credentials">
+                <small>
+                    <strong>Admin:</strong> admin@test.com / 123456<br>
+                    <strong>User:</strong> user@test.com / 123
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
